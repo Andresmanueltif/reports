@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Interactivo de Rendimiento Digital - MIO Culture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Warm Neutrals - Slate, Stone, Muted Teal -->
+    <!-- Application Structure Plan: The SPA is designed as a narrative-driven dashboard. It guides the user from the high-level problem ('Diagnóstico') to the underlying causes, then pivots to the 'Oportunidad' hidden in the data, and concludes with a clear 'Plan de Acción' and measurable 'KPIs'. This thematic, top-down structure is more intuitive for strategic decision-making than a linear report, allowing users to grasp the core message quickly and then drill down into specific areas of interest via interactive charts and tables. -->
+    <!-- Visualization & Content Choices: 
+        - Goal: Inform on overall impact -> Presentation: Key metric cards and a bar chart for traffic decline. Interaction: Hover tooltips. Justification: Quickly communicates the scale of the problem. Library: Chart.js.
+        - Goal: Explain the cause -> Presentation: An HTML/CSS diagram for the 'Perfect Storm' concept. Interaction: None, purely informational. Justification: Simplifies a complex technical issue into an easily digestible visual metaphor. Method: Tailwind CSS.
+        - Goal: Highlight opportunity -> Presentation: Bar chart for niche growth and an interactive, sortable HTML table for long-tail keywords. Interaction: Chart hover, table header clicks for sorting. Justification: Makes the abstract concept of 'opportunity' tangible and actionable. Library/Method: Chart.js, Vanilla JS.
+        - Goal: Detail the solution -> Presentation: A tabbed interface for the 3-priority action plan. Interaction: Clicking tabs to reveal content. Justification: Organizes a dense list of actions into manageable, prioritized chunks, preventing information overload. Method: Vanilla JS.
+        - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .tab-active {
+            border-color: #0d9488; /* teal-600 */
+            color: #0d9488;
+            background-color: #f0fdfa; /* teal-50 */
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        th {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="font-bold text-xl text-slate-900">MIO Culture</span>
+                    <span class="ml-2 text-sm font-medium text-teal-700">Informe de Rendimiento Digital</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#diagnostico" class="text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-2 rounded-md text-sm font-medium">Diagnóstico</a>
+                        <a href="#oportunidad" class="text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-2 rounded-md text-sm font-medium">Oportunidad</a>
+                        <a href="#plan-accion" class="text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-2 rounded-md text-sm font-medium">Plan de Acción</a>
+                        <a href="#kpis" class="text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-2 rounded-md text-sm font-medium">KPIs</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <section id="diagnostico" class="mb-16">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2 text-center">Diagnóstico: La Tormenta Perfecta de Julio</h1>
+            <p class="text-lg text-slate-600 mb-8 text-center max-w-3xl mx-auto">En julio, una vulnerabilidad técnica interna latente chocó con una actualización del algoritmo de Google, provocando un descenso significativo en el rendimiento orgánico. Esta sección desglosa el impacto y la causa raíz del problema.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="kpi-card text-center">
+                    <div class="text-4xl font-bold text-red-600">-7%</div>
+                    <div class="text-sm font-medium text-slate-500 mt-1">Tráfico Orgánico</div>
+                </div>
+                <div class="kpi-card text-center">
+                    <div class="text-4xl font-bold text-red-600">-63%</div>
+                    <div class="text-sm font-medium text-slate-500 mt-1">Tráfico de Referencia</div>
+                </div>
+                <div class="kpi-card text-center">
+                    <div class="text-4xl font-bold text-red-600">-24%</div>
+                    <div class="text-sm font-medium text-slate-500 mt-1">Clics (Google Search Console)</div>
+                </div>
+                <div class="kpi-card text-center">
+                    <div class="text-4xl font-bold text-red-600">-29%</div>
+                    <div class="text-sm font-medium text-slate-500 mt-1">Clics (Google Merchant)</div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-xl font-bold text-slate-900 mb-4 text-center">La Causa Raíz: Crisis de Canonicalización</h3>
+                <p class="text-center text-slate-600 mb-6 max-w-2xl mx-auto">El sitio presentaba múltiples versiones de la misma página a Google. La actualización del algoritmo, diseñada para penalizar contenido duplicado, devaluó nuestros activos de posicionamiento más importantes.</p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 text-center">
+                    <div class="bg-amber-100 text-amber-800 p-4 rounded-lg w-full md:w-1/4">
+                        <h4 class="font-bold">Vulnerabilidad Interna</h4>
+                        <p class="text-sm">Gestión inexistente de URLs canónicas (contenido duplicado).</p>
+                    </div>
+                    <div class="text-4xl font-bold text-slate-400">+</div>
+                    <div class="bg-sky-100 text-sky-800 p-4 rounded-lg w-full md:w-1/4">
+                        <h4 class="font-bold">Detonante Externo</h4>
+                        <p class="text-sm">Actualización del Core de Google (Junio-Julio).</p>
+                    </div>
+                    <div class="text-4xl font-bold text-slate-400">=</div>
+                    <div class="bg-red-100 text-red-800 p-4 rounded-lg w-full md:w-1/4">
+                        <h4 class="font-bold">Impacto Negativo</h4>
+                        <p class="text-sm">Caída abrupta en visibilidad y tráfico orgánico.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="oportunidad" class="mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2 text-center">La Oportunidad Oculta en los Datos</h2>
+            <p class="text-lg text-slate-600 mb-8 text-center max-w-3xl mx-auto">A pesar de la caída general, los datos revelan una demanda fuerte y creciente en nichos de alto valor. Google ya nos reconoce como una autoridad en estas áreas, presentando una clara ruta hacia la recuperación y el crecimiento.</p>
+            
+            <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                <h3 class="text-xl font-bold text-slate-900 mb-4 text-center">Crecimiento Explosivo en Categorías Clave (Clics Orgánicos, Julio)</h3>
+                <div class="chart-container">
+                    <canvas id="nicheGrowthChart"></canvas>
+                </div>
+            </div>
+
+             <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-xl font-bold text-slate-900 mb-4 text-center">Potencial en Palabras Clave de Larga Cola</h3>
+                <p class="text-center text-slate-600 mb-6 max-w-2xl mx-auto">El sitio ya se posiciona para consultas de alta intención de compra. La tabla a continuación muestra dónde un esfuerzo enfocado puede producir resultados rápidos. Haz clic en los encabezados para ordenar.</p>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-200" id="keywordsTable">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider" data-sort="query">Top Queries ▾</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider" data-sort="impressions">Jul 2025 Impressions</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider" data-sort="change">Change</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider" data-sort="position">Jul 2025 Position</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-slate-200">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="plan-accion" class="mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2 text-center">Plan de Acción Estratégico</h2>
+            <p class="text-lg text-slate-600 mb-8 text-center max-w-3xl mx-auto">Un plan secuencial en tres niveles para la recuperación y el dominio del mercado, abordando desde la base técnica hasta el fortalecimiento de la marca a largo plazo.</p>
+
+            <div class="w-full max-w-4xl mx-auto">
+                <div class="mb-4 flex space-x-1 p-1 bg-slate-100 rounded-lg">
+                    <button data-tab="1" class="tab-button w-full py-2.5 text-sm font-medium leading-5 text-slate-700 rounded-lg focus:outline-none focus:ring-2 ring-offset-2 ring-offset-teal-400 ring-white ring-opacity-60 tab-active">Prioridad 1: Contención Técnica</button>
+                    <button data-tab="2" class="tab-button w-full py-2.5 text-sm font-medium leading-5 text-slate-700 rounded-lg focus:outline-none focus:ring-2 ring-offset-2 ring-offset-teal-400 ring-white ring-opacity-60">Prioridad 2: Ofensiva de Contenido</button>
+                    <button data-tab="3" class="tab-button w-full py-2.5 text-sm font-medium leading-5 text-slate-700 rounded-lg focus:outline-none focus:ring-2 ring-offset-2 ring-offset-teal-400 ring-white ring-opacity-60">Prioridad 3: Fortalecimiento de Marca</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <div id="tab-content-1" class="tab-content">
+                        <h3 class="text-lg font-bold text-teal-700 mb-4">Acciones Inmediatas para Estabilizar la Base Técnica</h3>
+                        <ul class="space-y-3 text-slate-700">
+                            <li class="flex items-start"><span class="mr-2 text-teal-500">✓</span><div><strong>Implementación Global de Etiquetas Canónicas:</strong> Resolver la duplicación de contenido y reconsolidar la autoridad de página.</div></li>
+                            <li class="flex items-start"><span class="mr-2 text-teal-500">✓</span><div><strong>Configuración de Parámetros de URL en Google Search Console:</strong> Indicar a Google que ignore parámetros de seguimiento para la indexación.</div></li>
+                            <li class="flex items-start"><span class="mr-2 text-teal-500">✓</span><div><strong>Auditoría y Limpieza del Sitemap.xml:</strong> Asegurar que el sitemap solo contenga URLs canónicas y prioritarias.</div></li>
+                            <li class="flex items-start"><span class="mr-2 text-teal-500">✓</span><div><strong>Auditoría y Corrección del Enlazado Interno:</strong> Corregir enlaces internos que apunten a URLs no canónicas.</div></li>
+                        </ul>
+                    </div>
+                    <div id="tab-content-2" class="tab-content hidden">
+                        <h3 class="text-lg font-bold text-teal-700 mb-4">Capitalizar las Oportunidades de Crecimiento</h3>
+                         <ul class="space-y-3 text-slate-700">
+                            <li class="flex items-start"><span class="mr-2 text-teal-500">✓</span><div><strong>Re-optimización para Nichos de Alto Crecimiento:</strong> Actualizar páginas para términos como `folding room dividers` y `acoustic foam panels`.</div></li>
+                            <li class="flex items-start"><span class="mr-2 text-teal-500">✓</span><div><strong>Desarrollo de Contenido para el Segmento DIY:</strong> Crear guías, blogs y tutoriales para capturar a clientes y construir autoridad.</div></li>
+                            <li class="flex items-start"><span class="mr-2 text-teal-500">✓</span><div><strong>Iniciativa para Palabras Clave de "Cero Clics":</strong> Crear contenido dedicado para consultas con altas impresiones y bajos clics.</div></li>
+                            <li class="flex items-start"><span class="mr-2 text-teal-500">✓</span><div><strong>Fortalecimiento de los Hubs de Contenido:</strong> Reforzar vínculos entre blogs de alto tráfico y páginas de producto relevantes.</div></li>
+                        </ul>
+                    </div>
+                    <div id="tab-content-3" class="tab-content hidden">
+                        <h3 class="text-lg font-bold text-teal-700 mb-4">Construir Resiliencia y Diversificar el Crecimiento</h3>
+                         <ul class="space-y-3 text-slate-700">
+                            <li class="flex items-start"><span class="mr-2 text-teal-500">✓</span><div><strong>Estrategia de Relaciones Públicas Digitales:</strong> Obtener menciones y backlinks de alta calidad para contrarrestar la caída del tráfico de referencia.</div></li>
+                            <li class="flex items-start"><span class="mr-2 text-teal-500">✓</span><div><strong>Investigación de Nuevos Mercados:</strong> Analizar anomalías de datos (ej. `two-tone-desk`) para identificar nuevas oportunidades de negocio.</div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kpis" class="mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2 text-center">Panel de Control de Misión</h2>
+            <p class="text-lg text-slate-600 mb-8 text-center max-w-3xl mx-auto">Estos son los indicadores clave que medirán el éxito del plan de recuperación. Proporcionan objetivos claros e inequívocos para juzgar el rendimiento.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="kpi-card">
+                    <div class="text-sm font-medium text-slate-500">Tasa de Conversión</div>
+                    <div class="text-3xl font-bold text-slate-900 mt-1">0.20%</div>
+                    <div class="text-sm font-medium text-teal-600 mt-2">Meta: > 2%</div>
+                </div>
+                 <div class="kpi-card">
+                    <div class="text-sm font-medium text-slate-500">CTR Promedio Orgánico (USA)</div>
+                    <div class="text-3xl font-bold text-slate-900 mt-1">0.4%</div>
+                    <div class="text-sm font-medium text-teal-600 mt-2">Meta: 1.5% - 3%</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="text-sm font-medium text-slate-500">Posición Promedio (USA)</div>
+                    <div class="text-3xl font-bold text-slate-900 mt-1">22</div>
+                    <div class="text-sm font-medium text-teal-600 mt-2">Meta: &lt; 10</div>
+                </div>
+                 <div class="kpi-card">
+                    <div class="text-sm font-medium text-slate-500">Tasa de Engagement (USA)</div>
+                    <div class="text-3xl font-bold text-slate-900 mt-1">56%</div>
+                    <div class="text-sm font-medium text-teal-600 mt-2">Meta: > 70%</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-sm">
+            <p>&copy; 2025 MIO Culture. Informe de Rendimiento Digital Interactivo.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const keywordData = [
+                { query: 'sound absorbing wall panels', impressions: 1194, change: 1082, position: 15.57 },
+                { query: 'acoustical wall panel', impressions: 1353, change: 1071, position: 49.17 },
+                { query: 'sound absorbing ceiling baffles', impressions: 911, change: 734, position: 17.37 },
+                { query: 'which modular dividers reduce noise best', impressions: 458, change: 334, position: 4.72 },
+                { query: 'which brand offers the best modular dividers for quiet offices', impressions: 428, change: 133, position: 3.32 },
+                { query: 'best modular office partitions for soundproofing', impressions: 122, change: 120, position: 10.3 }
+            ];
+
+            let sortDirection = {
+                query: 'asc',
+                impressions: 'asc',
+                change: 'asc',
+                position: 'asc'
+            };
+
+            const tableBody = document.querySelector('#keywordsTable tbody');
+            const tableHeaders = document.querySelectorAll('#keywordsTable th');
+
+            function renderTable(data) {
+                tableBody.innerHTML = '';
+                data.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">${item.query}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">${item.impressions.toLocaleString()}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 font-medium">+${item.change.toLocaleString()}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">${item.position.toFixed(2)}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            }
+
+            function sortData(key) {
+                const direction = sortDirection[key];
+                keywordData.sort((a, b) => {
+                    if (a[key] < b[key]) return direction === 'asc' ? -1 : 1;
+                    if (a[key] > b[key]) return direction === 'asc' ? 1 : -1;
+                    return 0;
+                });
+                
+                tableHeaders.forEach(th => th.textContent = th.textContent.replace(' ▾', '').replace(' ▴', ''));
+                const currentHeader = document.querySelector(`th[data-sort="${key}"]`);
+                currentHeader.textContent += direction === 'asc' ? ' ▴' : ' ▾';
+
+                sortDirection[key] = direction === 'asc' ? 'desc' : 'asc';
+                renderTable(keywordData);
+            }
+
+            tableHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const sortKey = header.getAttribute('data-sort');
+                    sortData(sortKey);
+                });
+            });
+
+            renderTable(keywordData);
+
+            const nicheCtx = document.getElementById('nicheGrowthChart').getContext('2d');
+            new Chart(nicheCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Categoría "room-divider"', 'Categoría "room-dividers-acoustic"'],
+                    datasets: [{
+                        label: '% Crecimiento en Clics (Julio)',
+                        data: [68, 122],
+                        backgroundColor: [
+                            'rgba(14, 165, 233, 0.6)', // sky-500
+                            'rgba(13, 148, 136, 0.6)'  // teal-600
+                        ],
+                        borderColor: [
+                            'rgba(14, 165, 233, 1)',
+                            'rgba(13, 148, 136, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.dataset.tab;
+
+                    tabButtons.forEach(btn => btn.classList.remove('tab-active'));
+                    button.classList.add('tab-active');
+
+                    tabContents.forEach(content => {
+                        if (content.id === `tab-content-${tabId}`) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
